@@ -1,6 +1,6 @@
 {
   "node_modules/tesseract.js/src/index.js": {
-    "file": "assets/src-BSKMG671.js",
+    "file": "assets/src-DP6dkyBo.js",
     "name": "src",
     "src": "node_modules/tesseract.js/src/index.js",
     "isDynamicEntry": true,
@@ -19,7 +19,7 @@
     "src": "node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"
   },
   "src/main.tsx": {
-    "file": "assets/main-B6SgRbkL.js",
+    "file": "assets/main-DKWRgwL4.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,

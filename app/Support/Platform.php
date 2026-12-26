@@ -44,6 +44,7 @@ class Platform
         $english = $kept['name_en'] ?? $own['name_en'];
 
         return [
+            'apk' => rtrim((string) config('gadget.hub.url'), '/').'/downloads/geckox-gadget/android',
             'name' => $name, 'name_en' => $english, 'title' => $kept['title'] ?? $name, 'title_en' => $kept['title_en'] ?? $english,
             'pictures' => collect(self::PICTURES)->mapWithKeys(fn (string $key): array => [$key => isset($files[$key]) ? url('brand/'.$files[$key]) : null])->all() + ['mark' => url('mark/'.strtolower(ltrim($main, '#')).'.svg')],
             'colours' => ['main' => $main, 'accent' => $kept['accent'] ?? $own['colours']['accent'], 'deep' => isset($kept['main']) ? self::darker($main) : $own['colours']['deep']] + $own['colours'],
