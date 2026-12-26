@@ -1,0 +1,36 @@
+/*
+ * The one place where the look is decided. The phone app and the web version both read it.
+ * --main, the letters and their size are set again when the app starts: from the branding in the admin, and from what the shopkeeper chose.
+ */
+:root {
+  --main: #0B4FD8;                                       /* the one colour that asks to be pressed */
+  --main-soft: color-mix(in srgb, var(--main) 9%, #fff);
+  --main-down: color-mix(in srgb, var(--main) 84%, #000);
+  --ink: #15171C;
+  --soft: #565C67;
+  --ground: #F2F4F7;
+  --sheet: #FFFFFF;
+  --line: #D5DAE1;
+
+  /* How a phone, a debt or a warranty stands. For nothing else, and never without a word or a sign. */
+  --good: #1B7F4B;
+  --good-soft: #E4F2EA;
+  --warn: #F2A900;
+  --warn-ink: #5C3F00;
+  --warn-soft: #FDF1CF;
+  --bad: #C81E1E;
+  --bad-soft: #FBE7E6;
+
+  --body: 'Google Sans';
+  --heading: 'Google Sans';
+  --code: 'Google Sans';                                 /* numbers of phones, whatever letters were chosen */
+  --size: 16px;
+  --leading: 1.55;
+
+  --touch: 48px;
+  --r: 8px;                                              /* buttons and fields */
+  --r-sheet: 10px;                                       /* white areas */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --side: 232px;
+  --side-slim: 68px;
+}

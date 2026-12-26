@@ -73,7 +73,7 @@ class Warranties
      * The end of a claim. A replacement comes out of the stock, or is the new piece the dealer sent, whose numbers are written here; it takes the place
      * of the old one on the memo and in the warranty.
      *
-     * @param array<string, mixed> $d
+     * @param  array<string, mixed>  $d
      */
     public function finish(array $d, CarbonImmutable $at): array
     {

@@ -2,8 +2,8 @@
 
 namespace App\Support;
 
-use App\Models\Shop;
 use App\Models\PlatformSetting;
+use App\Models\Shop;
 use Illuminate\Support\Facades\Cache;
 
 /** The settings of the product itself, made by a super admin in the admin of the shop: its name and logo, and the message channels. */
@@ -72,7 +72,7 @@ class Platform
     /** Lines of "key|word|word" as the super admin writes them. @return list<list<string>> */
     public static function lines(string $name): array
     {
-        $lines = array_map(fn (string $line): array => array_map(trim(...), explode('|', $line)), preg_split('/\R/', trim((string) self::rule($name))));
+        $lines = array_map(fn (string $line): array => array_map(trim(...), explode('|', $line)), preg_split('/\R/u', trim((string) self::rule($name))));
 
         return array_values(array_filter($lines, fn (array $line): bool => $line[0] !== ''));
     }

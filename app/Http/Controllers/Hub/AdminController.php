@@ -150,7 +150,7 @@ class AdminController extends Controller
         filled($phone) && Phone::clean($phone) === null && throw ValidationException::withMessages(['settings.support_whatsapp' => 'Enter a mobile number of Bangladesh with 11 digits.']);
         array_key_exists('support_whatsapp', $data) && $data['support_whatsapp'] = Phone::clean($phone);
         if (filled($data['neir_statuses'] ?? null)) {
-            $keys = array_map(fn (string $line): string => trim(explode('|', $line)[0]), preg_split('/\R/', trim($data['neir_statuses'])));
+            $keys = array_map(fn (string $line): string => trim(explode('|', $line)[0]), preg_split('/\R/u', trim($data['neir_statuses'])));
             in_array('unknown', $keys, true) && collect($keys)->every(fn (string $key): bool => (bool) preg_match('/^[a-z_]{2,20}$/', $key)) || throw ValidationException::withMessages(['settings.neir_statuses' => 'Every line is "key|good, warn or bad|Bangla|English". The key has small English letters, and "unknown" has to stay.']);
         }
         $kept = Platform::get('secrets') ?? [];
@@ -219,7 +219,6 @@ class AdminController extends Controller
     public function list(Request $request): JsonResponse
     {
         $l = SourcedList::findOrFail($request->validate(['id' => 'required|integer'])['id']);
-
 
         return response()->json(['id' => $l->id, 'version' => $l->version, 'kind' => $l->kind, 'name' => $l->name, 'source' => $l->source,
             'rows' => array_map(fn (array $row): array => array_combine($of = self::KINDS[$l->kind]['columns'], array_map(fn (string $c): string => (string) ($row[$c] ?? ''), $of)), $l->rows)]);

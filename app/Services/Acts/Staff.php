@@ -99,7 +99,7 @@ class Staff
      * An entry from a phone without internet that did not fit. The owner puts it in again, with another piece where the first was sold twice, or lets it
      * go with a word why.
      *
-     * @param array<string, mixed> $d
+     * @param  array<string, mixed>  $d
      */
     public function conflict(array $d, CarbonImmutable $at): array
     {

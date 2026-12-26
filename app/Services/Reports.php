@@ -86,7 +86,7 @@ class Reports
     /** @return array<string, int> */
     private function book(string $column = 'money'): array
     {
-        return $this->here($this->table('entries', 'day'), 'entries')->groupBy('kind')->selectRaw("kind, sum($column) as total")->pluck('total', 'kind')->map(intval(...))->all();
+        return $this->here($this->table('entries', 'day'), 'entries')->groupBy('kind')->selectRaw("kind, sum($column) as total")->pluck('total', 'kind')->map(fn ($sum): int => (int) $sum)->all();
     }
 
     private function profit(): array

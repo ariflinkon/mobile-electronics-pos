@@ -13,6 +13,7 @@ use App\Models\UnitEvent;
 use App\Support\Defaults;
 use App\Support\Imei;
 use App\Support\Money;
+use App\Support\Platform;
 use App\Support\Tenant;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -33,7 +34,7 @@ class Pieces
      * Takes a piece in. A number that is here already stops it. A number that was sold becomes a new entry that is tied to the one before, but only
      * when $again says that this is meant: bought back, returned or given as a replacement.
      *
-     * @param array<string, mixed> $data imei1, imei2, serial and the columns of a unit
+     * @param  array<string, mixed>  $data  imei1, imei2, serial and the columns of a unit
      */
     public static function take(Product $product, array $data, CarbonImmutable $at, bool $again, string $event, ?string $text = null, ?string $ref = null): Unit
     {
@@ -77,6 +78,9 @@ class Pieces
             throw new Refused('DUPLICATE', 'এই নম্বর আগে থেকেই দোকানে আছে।', 'This number is in the shop already.');
         }
         self::note($unit, $event, $at, $text, $ref);
+        if (! empty($data['neir_on']) && ($data['neir'] ?? 'unknown') !== 'unknown') {
+            self::note($unit, 'neir', CarbonImmutable::parse($data['neir_on']), collect(Platform::neir()['statuses'])->firstWhere('key', $data['neir'])['bn'] ?? $data['neir']);
+        }
 
         return $unit;
     }

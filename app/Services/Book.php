@@ -38,8 +38,8 @@ class Book
     /**
      * Money that changes hands, by account. $way is 1 when it comes in and -1 when it goes out; what the party owes moves the other way.
      *
-     * @param list<array{account: string, amount: int}>|null $payments
-     * @param array<string, mixed> $line
+     * @param  list<array{account: string, amount: int}>|null  $payments
+     * @param  array<string, mixed>  $line
      */
     public static function pay(string $kind, ?array $payments, int $way, array $line, CarbonImmutable $at): int
     {

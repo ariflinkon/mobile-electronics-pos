@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">মোবাইল শপ ম্যানেজার</string>
+    <string name="title_activity_main">মোবাইল শপ ম্যানেজার</string>
+    <string name="package_name">net.geckox.gadget</string>
+    <string name="custom_url_scheme">net.geckox.gadget</string>
+</resources>

@@ -13,5 +13,6 @@ class Banned extends Model
     protected $guarded = ['id', 'shop_id'];
 
     protected $table = 'blacklist';
+
     protected $casts = ['is_active' => 'boolean'];
 }

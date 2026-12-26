@@ -12,7 +12,7 @@ class Device extends Model
 
     protected $guarded = ['id', 'shop_id'];
 
-    protected $casts = ['join_until' => 'datetime', 'seen_at' => 'datetime'];
+    protected $casts = ['join_until' => 'datetime', 'seen_at' => 'datetime', 'synced_at' => 'datetime'];
 
     public function branch(): BelongsTo
     {

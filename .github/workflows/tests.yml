@@ -36,4 +36,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: The built files in the repository are the ones of this source
-        run: git diff --exit-code -- ../public/build && test -z "$(git status --porcelain ../public/build)"
+        run: git diff --exit-code -- ../public/build ../public/fonts && test -z "$(git status --porcelain ../public/build ../public/fonts)"

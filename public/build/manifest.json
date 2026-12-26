@@ -1,0 +1,37 @@
+{
+  "node_modules/tesseract.js/src/index.js": {
+    "file": "assets/src-BSKMG671.js",
+    "name": "src",
+    "src": "node_modules/tesseract.js/src/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/main.tsx"
+    ]
+  },
+  "node_modules/zxing-wasm/dist/es/reader/index.js": {
+    "file": "assets/reader-C5fmyoV7.js",
+    "name": "reader",
+    "src": "node_modules/zxing-wasm/dist/es/reader/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/zxing-wasm/dist/reader/zxing_reader.wasm": {
+    "file": "assets/zxing_reader-xXr49bmf.wasm",
+    "src": "node_modules/zxing-wasm/dist/reader/zxing_reader.wasm"
+  },
+  "src/main.tsx": {
+    "file": "assets/main-B6SgRbkL.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/zxing-wasm/dist/es/reader/index.js",
+      "node_modules/tesseract.js/src/index.js"
+    ],
+    "css": [
+      "assets/main-CZYUWLbH.css"
+    ],
+    "assets": [
+      "assets/zxing_reader-xXr49bmf.wasm"
+    ]
+  }
+}
